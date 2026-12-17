@@ -55,6 +55,14 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/trips"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-solid)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition hover:border-[var(--primary)]"
+          >
+            <span>🗺️</span>
+            <span className="hidden md:inline">Diễn đàn</span>
+          </Link>
+
           {/* Nút bật/tắt hiệu ứng Hoa Đào Rơi */}
           <button
             type="button"
