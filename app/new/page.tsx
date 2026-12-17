@@ -34,8 +34,14 @@ export default function NewEventPage() {
     () => todayVN(),
     () => ''
   );
-  const [viewYear, setViewYear] = useState(2026);
-  const [viewMonth, setViewMonth] = useState(10);
+  const [monthOffset, setMonthOffset] = useState(0);
+  const { viewYear, viewMonth } = useMemo(() => {
+    const [baseYear, baseMonth] = todayStr
+      ? [Number(todayStr.slice(0, 4)), Number(todayStr.slice(5, 7)) - 1]
+      : [2026, 11];
+    const dt = new Date(Date.UTC(baseYear, baseMonth + monthOffset, 1));
+    return { viewYear: dt.getUTCFullYear(), viewMonth: dt.getUTCMonth() };
+  }, [todayStr, monthOffset]);
 
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
@@ -88,9 +94,7 @@ export default function NewEventPage() {
   }
 
   function shiftMonth(delta: number) {
-    const dt = new Date(Date.UTC(viewYear, viewMonth + delta, 1));
-    setViewYear(dt.getUTCFullYear());
-    setViewMonth(dt.getUTCMonth());
+    setMonthOffset((prev) => Math.max(0, prev + delta));
   }
 
   async function handleCreate(e: React.FormEvent) {
@@ -240,7 +244,8 @@ export default function NewEventPage() {
                   <button
                     type="button"
                     onClick={() => shiftMonth(-1)}
-                    className="rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs"
+                    disabled={monthOffset <= 0}
+                    className="rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs disabled:opacity-35"
                   >
                     ←
                   </button>
